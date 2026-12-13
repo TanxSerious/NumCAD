@@ -1,0 +1,331 @@
+/* Website typography: Cohesive Editorial Design aligned with artistic NumCAD Wordmark */
+html[lang="en"] {
+  --sans: "Aptos", "Segoe UI Variable Text", "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --display: "Segoe UI Variable Display", "Aptos Display", "Bahnschrift", "Segoe UI", "Avenir Next", sans-serif;
+  --serif: "Georgia", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --mono: "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+html[lang="en"] #results.section-space {
+  border-top: 0;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] body {
+  font-family: var(--sans);
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: #1a202a;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========== Global Header / Brand ========== */
+html[lang="en"][data-visual-refresh="editorial"] .site-header {
+  border-bottom: 1px solid rgba(15, 26, 45, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .brand {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #111b29;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .brand span {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #052f82;
+  margin-left: 1px;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .desktop-nav a {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  color: #454f5d;
+  transition: color 0.16s ease;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .desktop-nav a:hover {
+  color: #052f82;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .button {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .header-paper.button {
+  border: 1px solid rgba(5, 47, 130, 0.24);
+  background: #f4f6f9;
+  color: #05296e;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .header-paper.button:hover {
+  background: #052f82;
+  color: #ffffff;
+}
+
+/* ========== Section Headings (Editorial Serifs & Display) ========== */
+html[lang="en"][data-visual-refresh="editorial"] .section-heading h2 {
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #131d2c;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .title-accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  color: #052f82;
+  background: none;
+}
+
+html[lang="en"][data-visual-refresh="editorial"] .section-heading > p:last-child,
+html[lang="en"][data-visual-refresh="editorial"] .method-demo-heading > p:last-child {
+  font-family: var(--sans);
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: #555f6c;
+  letter-spacing: -0.005em;
+}
+
+/* ========== Method & Interactive Panels ========== */
+html[lang="en"][data-visual-refresh="editorial"] .method-demo-heading h3,
+html[lang="en"] .method-trace-readout h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #192434;
+}
+
+html[lang="en"] .method-trace-readout > p:not(.eyebrow) {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: #4a5461;
+}
+
+html[lang="en"] .method-trace-readout .source-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+html[lang="en"] .method-model-labels span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[lang="en"] .sd-process span {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ========== Results Section & Figures ========== */
+html[lang="en"] .result-figure,
+html[lang="en"] #paper-complexity,
+html[lang="en"] .method-film-caption {
+  font-family: var(--sans);
+}
+
+html[lang="en"] .result-figure-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+}
+
+html[lang="en"] .result-figure-heading h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #192434;
+}
+
+html[lang="en"] .result-figure-heading > div > p {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #556172;
+}
+
+html[lang="en"] .result-figure-heading .figure-note {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #525b67;
+}
+
+html[lang="en"] .result-figure .figure3-grid {
+  grid-template-columns: 132px repeat(10, minmax(0, 1fr));
+}
+
+html[lang="en"] .result-figure .figure3-row-label {
+  padding-inline: 12px;
+  font-family: var(--sans);
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #263344;
+}
+
+html[lang="en"] .story-label,
+html[lang="en"] .timecode {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+html[lang="en"] .teaser-film {
+  padding: 12px;
+  border: 1px solid rgba(174, 184, 194, 0.66);
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(230, 235, 239, 0.84));
+  box-shadow: 0 16px 38px rgba(35, 51, 69, 0.11), inset 0 1px 0 #ffffff;
+}
+
+html[lang="en"] .teaser-film #teaser-stage {
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(26, 38, 53, 0.11);
+}
+
+html[lang="en"] .teaser-film .transport {
+  padding: 10px 8px 2px;
+}
+
+html[lang="en"] .teaser-film .transport button {
+  border-color: #cfd4db;
+  background: #fafcfc;
+}
+
+html[lang="en"] .teaser-film .transport button:hover {
+  border-color: #8d9eb9;
+  background: #e5eaf0;
+}
+
+html[lang="en"] .complexity-heading .text-button {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #052f82;
+  letter-spacing: -0.005em;
+}
+
+html[lang="en"] .complexity-heading .text-button:hover {
+  color: #04225d;
+}
+
+/* ========== Footer ========== */
+html[lang="en"] .site-footer {
+  border-top: 1px solid rgba(15, 26, 45, 0.1);
+  background: #f5f7fa;
+}
+
+html[lang="en"] .footer-inner p,
+html[lang="en"] .footer-links {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: #636b77;
+}
+
+html[lang="en"] .footer-links a {
+  color: #3b4758;
+  transition: color 0.16s ease;
+}
+
+html[lang="en"] .footer-links a:hover {
+  color: #052f82;
+}
+
+/* ========== Responsive Typography Adjustments ========== */
+@media (max-width: 1100px) {
+  html[lang="en"][data-visual-refresh="editorial"] .section-heading h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 780px) {
+  html[lang="en"][data-visual-refresh="editorial"] body {
+    font-size: 16.5px;
+  }
+  html[lang="en"][data-visual-refresh="editorial"] .brand {
+    font-size: 23px;
+  }
+  html[lang="en"][data-visual-refresh="editorial"] .section-heading h2 {
+    font-size: 30px;
+  }
+  html[lang="en"][data-visual-refresh="editorial"] .section-heading > p:last-child,
+  html[lang="en"][data-visual-refresh="editorial"] .method-demo-heading > p:last-child {
+    font-size: 15.5px;
+  }
+  html[lang="en"] .result-figure .figure3-grid {
+    grid-template-columns: 90px repeat(10, minmax(68px, 1fr));
+  }
+  html[lang="en"] .result-figure .figure3-row-label {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  html[lang="en"] .teaser-film {
+    padding: 7px;
+    border-radius: 17px;
+  }
+  html[lang="en"] .teaser-film #teaser-stage {
+    border-radius: 12px;
+  }
+  html[lang="en"] .teaser-film .transport {
+    padding: 8px 2px 0;
+  }
+  html[lang="en"][data-visual-refresh="editorial"] .section-heading h2 {
+    font-size: 26px;
+  }
+  html[lang="en"][data-visual-refresh="editorial"] .method-demo-heading h3,
+  html[lang="en"] .method-trace-readout h3,
+  html[lang="en"] .result-figure-heading h3 {
+    font-size: 21px;
+  }
+  html[lang="en"] .result-figure-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  html[lang="en"] .result-figure-heading .figure-note {
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+    font-size: 13px;
+  }
+  html[lang="en"] .result-figure .figure3-grid {
+    grid-template-columns: 78px repeat(10, minmax(62px, 1fr));
+  }
+  html[lang="en"] .result-figure .figure3-row-label {
+    font-size: 11.5px;
+  }
+}

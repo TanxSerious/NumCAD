@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-visual-refresh="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f8fc">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="NumCAD reconstructs executable parametric CAD programs from a single RGB image by modeling numerical structure within values and spatial dependencies across construction steps.">
+  <title>NumCAD | Numbers Matter: Rethinking Numerical Reasoning for CAD Generation</title>
+  <meta property="og:title" content="NumCAD | Numbers Matter: Rethinking Numerical Reasoning for CAD Generation">
+  <meta property="og:description" content="Single-image parametric CAD generation with Numerical Structure-Aware Loss, Numeric Blueprint, and geometry-feedback-guided self-distillation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/paper-teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="index-en.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="research.css?v=125">
+<link rel="stylesheet" href="results-en.css?v=14">
+<link rel="stylesheet" href="hero-en.css?v=39">
+<link rel="stylesheet" href="english-page.css?v=5">
+<script defer src="app.js?v=18"></script>
+<script defer src="offline/offline-data.js?v=15"></script>
+<script defer src="offline/home-models-data.js?v=9"></script>
+<script defer src="offline/home-models-loader.js?v=1"></script>
+<script defer src="offline/home-collage-spectrum.js?v=16"></script>
+<script defer src="offline/research-en-spectrum-v52.js?v=1"></script>
+<script defer src="offline/results-en-data.js?v=13"></script>
+<script defer src="offline/results-en-spectrum.js?v=17"></script>
+<script defer src="offline/figure3-reel-en.js?v=10"></script>
+<link rel="stylesheet" href="palette-theme.css?v=18">
+<link rel="stylesheet" href="numcad-publish.css?v=2">
+</head>
+<body id="top">
+<a class="skip-link" href="#paper-method">Skip to content</a>
+<header class="site-header"><div class="header-inner wrap">
+<a class="brand" href="#top">Num<span>CAD</span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="#paper-method">Method</a><a href="#results">Comparison</a><a href="#method">Training</a><a href="#paper-complexity">Gallery</a></nav>
+<a class="header-paper button" href="assets/NumCAD-paper.pdf">Paper PDF <i data-icon="arrow-up-right"></i></a>
+<span class="header-code button link-pending" aria-disabled="true" title="Code link coming soon">Code · soon</span>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><i data-icon="menu"></i></button>
+</div></header><nav class="mobile-nav" id="mobile-nav" hidden><a href="#paper-method">Method</a><a href="#results">Comparison</a><a href="#method">Training</a><a href="#paper-complexity">Gallery</a><a href="assets/NumCAD-paper.pdf">Paper PDF</a><span class="link-pending" aria-disabled="true">Code · coming soon</span></nav>
+<main>
+<section class="hero cad-hero numcad-home" aria-labelledby="hero-title" data-enter>
+  <div class="numcad-collage">
+    <div class="collage-top-merged" aria-label="Single-parameter numerical repair showcase">
+      <div class="collage-merged-header">
+        <h2>Numerical Reasoning Reduces Geometric Errors</h2>
+      </div>
+      <div class="collage-merged-grid">
+        <article class="collage-panel panel-repair panel-repair-four" aria-label="Four CAD models shown one at a time as their geometry is repaired">
+          <canvas id="repair-four-canvas" aria-label="Four CAD models are repaired one at a time, then rotate once after each repair"></canvas>
+        </article>
+        <article class="collage-panel panel-repair panel-repair-five" aria-label="Five CAD models shown one at a time as their geometry is repaired">
+          <canvas id="repair-five-canvas" aria-label="Five CAD models are repaired one at a time, then rotate once after each repair"></canvas>
+        </article>
+      </div>
+    </div>
+    <article class="collage-panel panel-complex" aria-label="Six structurally complex Fusion360 CAD models rotating in a three by two grid">
+      <div class="collage-panel-head">
+        <h2>Complex CAD Reconstructions</h2>
+      </div>
+      <canvas id="complex-canvas" aria-label="Six structurally complex CAD models rotating in a three by two grid"></canvas>
+    </article>
+    <article class="collage-panel panel-progression" aria-label="Fifteen CAD models arranged in five columns of increasing visual complexity from left to right">
+      <div class="collage-panel-head">
+        <h2>Across Shape Complexity</h2>
+      </div>
+      <canvas id="progression-canvas" aria-label="Fifteen CAD models in five rotating columns, progressing from simple on the left to complex on the right"></canvas>
+    </article>
+    <div class="collage-center">
+      <svg class="collage-center-ring" viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <filter id="brush-ink-texture" x="-12%" y="-12%" width="124%" height="124%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="17" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="7.5" xChannelSelector="R" yChannelSelector="G" result="roughened"/>
+            <feGaussianBlur in="roughened" stdDeviation="0.4"/>
+          </filter>
+          <filter id="brush-dry-bristle" x="-12%" y="-12%" width="124%" height="124%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="9" result="noise2"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise2" scale="4.8" xChannelSelector="R" yChannelSelector="B"/>
+          </filter>
+          <linearGradient id="brush-ink-grad" x1="18%" y1="6%" x2="88%" y2="92%">
+            <stop offset="0%" stop-color="#122a3d"/>
+            <stop offset="32%" stop-color="#064f78"/>
+            <stop offset="72%" stop-color="#087fc4"/>
+            <stop offset="100%" stop-color="#132c43" stop-opacity="0.86"/>
+          </linearGradient>
+          <linearGradient id="brush-wash-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#087fc4" stop-opacity="0.20"/>
+            <stop offset="55%" stop-color="#20b6de" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#087fc4" stop-opacity="0.04"/>
+          </linearGradient>
+        </defs>
+        <!-- 浑厚淡墨晕染底衬（反C弧线，左侧8点至10点留白） -->
+        <path d="M 88 122 C 142 52, 232 24, 318 48 C 414 76, 470 166, 464 264 C 458 364, 386 446, 286 466 C 204 482, 124 446, 74 374" fill="none" stroke="url(#brush-wash-grad)" stroke-width="54" stroke-linecap="round" filter="url(#brush-ink-texture)"/>
+        <!-- 主斗笔浓墨笔触：左上重按顿笔 -> 上右下饱墨大弧 -> 左下提锋扫出反C -->
+        <path d="M 67 107 C 111 51, 179 18, 250 18 C 379 18, 484 121, 484 250 C 484 378, 378 480, 250 480 C 163 480, 89 421, 52 342 C 47 331, 46 320, 50 314 C 55 322, 65 338, 82 358 C 122 406, 182 436, 250 436 C 354 436, 436 354, 436 250 C 436 146, 354 62, 250 62 C 188 62, 132 92, 100 134 C 91 146, 76 147, 66 136 C 59 127, 60 116, 67 107 Z" fill="url(#brush-ink-grad)" filter="url(#brush-ink-texture)"/>
+        <!-- 顿笔重墨聚墨块（左上起笔处） -->
+        <path d="M 60 116 C 65 98, 84 86, 102 93 C 110 97, 109 115, 98 128 C 86 141, 67 142, 60 128 C 58 124, 58 120, 60 116 Z" fill="#122a3d" opacity="0.92" filter="url(#brush-ink-texture)"/>
+        <!-- 笔腹纵深暗墨肌理 -->
+        <path d="M 102 88 C 160 40, 236 26, 312 46 C 402 70, 464 152, 460 254 C 456 350, 390 434, 294 456 C 216 474, 140 444, 86 382" fill="none" stroke="#082c43" stroke-width="11" stroke-dasharray="90 16 42 12 118 22" stroke-linecap="round" opacity="0.32" filter="url(#brush-dry-bristle)"/>
+        <!-- 飞白枯笔裂纹与笔毫高光 -->
+        <path d="M 190 42 C 294 26, 404 82, 448 184 C 482 264, 456 364, 384 422" fill="none" stroke="#f5faf7" stroke-width="3.6" stroke-dasharray="32 18 14 26 48 16 10 22" stroke-linecap="round" opacity="0.62" filter="url(#brush-dry-bristle)"/>
+        <path d="M 334 56 C 414 96, 464 178, 458 268 C 452 346, 402 414, 330 448" fill="none" stroke="#e4f3ed" stroke-width="2.2" stroke-dasharray="22 24 10 30 36 18" stroke-linecap="round" opacity="0.52" filter="url(#brush-dry-bristle)"/>
+        <path d="M 150 432 C 112 410, 82 378, 60 338" fill="none" stroke="#f5faf7" stroke-width="3.2" stroke-dasharray="18 10 10 12 24 8" stroke-linecap="round" opacity="0.7" filter="url(#brush-dry-bristle)"/>
+        <!-- 收锋飞丝与墨点 -->
+        <path d="M 74 366 C 58 346, 46 324, 41 298" fill="none" stroke="#087fc4" stroke-width="4.2" stroke-linecap="round" opacity="0.68" filter="url(#brush-dry-bristle)"/>
+        <path d="M 60 356 C 48 338, 39 322, 36 306" fill="none" stroke="#075d8e" stroke-width="2.1" stroke-linecap="round" opacity="0.45" filter="url(#brush-dry-bristle)"/>
+        <circle cx="53" cy="100" r="3.4" fill="#0d2824" opacity="0.72" filter="url(#brush-ink-texture)"/>
+        <circle cx="476" cy="176" r="2.6" fill="#08a6d9" opacity="0.55" filter="url(#brush-ink-texture)"/>
+        <circle cx="38" cy="286" r="2.1" fill="#087fc4" opacity="0.48"/>
+      </svg>
+      <div class="collage-center-inner">
+        <h1 id="hero-title" class="center-wordmark" aria-label="NumCAD">
+          <svg viewBox="-8 0 416 108" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="wordmark-num-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#122a3d"/>
+                <stop offset="100%" stop-color="#234f6c"/>
+              </linearGradient>
+              <linearGradient id="wordmark-cad-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#087fc4"/>
+                <stop offset="52%" stop-color="#08a6d9"/>
+                <stop offset="100%" stop-color="#45d1e8"/>
+              </linearGradient>
+              <linearGradient id="wordmark-swoosh-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#087fc4" stop-opacity="0.06"/>
+                <stop offset="45%" stop-color="#31bfe1" stop-opacity="0.92"/>
+                <stop offset="72%" stop-color="#087fc4" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#087fc4" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- Expressive Italic Display Artistic Wordmark: NumCAD -->
+            <g transform="translate(8, 0) skewX(-12)">
+              <text x="18" y="74" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif" font-size="84" font-weight="700" font-style="italic" letter-spacing="-2.5" fill="url(#wordmark-num-grad)">Num<tspan font-family="'Segoe UI Variable Display', 'Aptos Display', 'Segoe UI', 'Avenir Next', sans-serif" font-weight="800" font-style="italic" letter-spacing="-2" fill="url(#wordmark-cad-grad)">CAD</tspan></text>
+              <!-- Precision red coordinate accent -->
+              <path d="M 192 12 L 197 18 L 192 24 L 187 18 Z" fill="#20b6de"/>
+            </g>
+            <!-- Center the swash independently of the lettering's skew. -->
+            <path d="M 30 89 C 115 81, 285 81, 370 89 C 285 86, 115 86, 30 89 Z" fill="url(#wordmark-swoosh-grad)"/>
+          </svg>
+        </h1>
+        <p class="center-paper-title">Numbers <span>Matter</span></p>
+        <p class="center-claim"><strong>Numerical reasoning</strong> for single-image parametric <strong>CAD</strong></p>
+        <div class="center-actions"><a class="button button-primary" href="assets/NumCAD-paper.pdf"><i data-icon="file-text"></i> Read the Paper</a><span class="button link-pending" aria-disabled="true" title="Code link coming soon">Code · coming soon</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+    <section class="method-section section-space" id="paper-method" aria-labelledby="method-title">
+      <div class="section-shell">
+        <div class="section-heading"><h2 id="method-title">From one image to <span class="title-accent">spatially consistent CAD</span></h2><p>NumCAD models numerical structure within values and spatial dependencies across construction steps to generate an executable CAD program.</p></div>
+        <div class="method-summary-grid">
+          <article><span>01 · Within values</span><h3>Numerical Structure-Aware Loss</h3><p>Digit-wise interval distances make training sensitive to numerical proximity and decimal place value.</p></article>
+          <article><span>02 · Across steps</span><h3>Numeric Blueprint</h3><p>Coarse 3D extents give each construction step a shared spatial reference before CAD program generation.</p></article>
+          <article><span>03 · During training</span><h3>Geometry-feedback-guided self-distillation</h3><p>Geometric verification selects better executable trajectories and transfers them into single-pass inference.</p></article>
+        </div>
+        <div class="method-film" id="method-film">
+          <video id="method-video" controls playsinline preload="metadata" aria-label="NumCAD method walkthrough: from a single image to parametric CAD and training-time geometry feedback">
+            <source src="video/numcad-method-web.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+    <section class="results-section section-shell section-space" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">Qualitative <span class="title-accent">Comparison</span></h2><p>Figure 3 of the paper compares reconstructions from NumCAD, Cadrille, CAD-Recode, and Text2CAD. These examples show differences in spatial connections, local dimensions, and missing features.</p></div>
+      <div id="result-panel" class="result-panel" aria-labelledby="results-title">
+        <section class="result-figure result-figure-primary" aria-label="CAD reconstruction method comparison">
+        <figure class="paper-comparison-figure"><img src="assets/qualitative-comparison-theme-2000.webp" alt="Figure 3 qualitative comparison: ground truth and CAD reconstructions from NumCAD, Cadrille, CAD-Recode, and Text2CAD across ten examples" loading="lazy"><figcaption>Paper Figure 3 · Selected single-image CAD reconstruction examples</figcaption></figure>
+        </section>
+      </div>
+    </section>
+
+    <section class="method-live section-space" id="method"><div class="section-shell">
+      <div class="method-demo-stack">
+        <section class="method-demo-panel" aria-labelledby="blueprint-demo-title"><div class="method-demo-heading"><h3 id="blueprint-demo-title">Numeric Blueprint aligns construction steps</h3></div>
+          <div class="stage blueprint-repair-stage" id="method-stage"><canvas aria-label="Sample 19302_0 part-by-part CAD construction animation"></canvas><div class="method-model-labels"><span>Direct build · no blueprint</span><span>Blueprint-guided build</span></div><img class="method-input-thumb" src="assets/research/self-distill/19302_0/input_original.png" alt=""><div class="method-model-divider" aria-hidden="true"></div><div class="load-message"></div></div>
+        </section>
+        <section class="method-demo-panel" aria-labelledby="distill-demo-title"><div class="method-demo-heading"><h3 id="distill-demo-title">Geometric verification during training</h3><p>Candidate programs are executed and filtered for self-distillation. Final inference uses a single pass.</p></div>
+          <div id="sd-view"><div class="sd-gallery" id="sd-gallery"></div><div class="sd-process" id="sd-process" aria-label="Candidate stages"><span data-process="sample">Sample</span><i></i><span data-process="execute">Execute</span><i></i><span data-process="filter">Filter</span></div></div>
+        </section>
+      </div>
+    </div></section>
+
+    <section class="complexity-section section-space" id="paper-complexity" aria-labelledby="complexity-title">
+      <div class="section-shell">
+        <div class="section-heading complexity-heading">
+          <div><h2 id="complexity-title"><span class="title-accent">Reconstruction Gallery</span></h2><p>Selected models from the DeepCAD and Fusion360 test sets. The combined-data model uses one RGB image; Table 1 reports median Chamfer Distance (×10³) of 0.18 and IoU of 87.94% on DeepCAD, and 0.30 and 70.33% on Fusion360. The Fusion360 invalidity ratio is 9.9%.</p></div>
+          <div class="complexity-summary"><a class="text-button" href="assets/cad-complexity.pdf" target="_blank" rel="noopener">Open the gallery PDF <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="results-collections">
+          <section class="results-collection" data-results-dataset="deepcad" aria-labelledby="deepcad-results-title">
+            <div class="results-collection-heading">
+              <div><h3 id="deepcad-results-title">DeepCAD</h3><p><span data-results-count>30 of 180</span> reconstructed CAD models</p></div>
+              <div class="results-motion-controls">
+                <button type="button" data-results-action="play" aria-label="Pause DeepCAD rotation" title="Pause rotation"><i data-icon="pause"></i></button>
+                <button type="button" data-results-action="replay" aria-label="Restart DeepCAD rotation" title="Restart rotation"><i data-icon="rotate-ccw"></i></button>
+              </div>
+            </div>
+            <div class="results-model-stage">
+              <img class="results-poster" src="result-posters/deepcad-poster-desktop.webp" srcset="result-posters/deepcad-poster-mobile.webp 432w, result-posters/deepcad-poster-tablet.webp 864w, result-posters/deepcad-poster-desktop.webp 1440w" sizes="(max-width: 520px) 432px, (max-width: 900px) 864px, 1440px" width="1440" height="2160" alt="" aria-hidden="true" loading="lazy">
+              <canvas aria-label="30 of 180 DeepCAD reconstructions, six per row across five rows, rotating"></canvas>
+              <p class="results-loading" role="status">Loading DeepCAD geometry...</p>
+              <p class="results-load-error" role="alert" hidden>DeepCAD geometry could not be loaded. Reload the page to try again.</p>
+            </div>
+            <button class="results-more" type="button" data-results-action="more" aria-expanded="false" aria-label="Show all 180 DeepCAD models" hidden>More models</button>
+          </section>
+          <section class="results-collection" data-results-dataset="fusion360" aria-labelledby="fusion360-results-title">
+            <div class="results-collection-heading">
+              <div><h3 id="fusion360-results-title">Fusion360</h3><p><span data-results-count>30 of 180</span> reconstructed CAD models</p></div>
+              <div class="results-motion-controls">
+                <button type="button" data-results-action="play" aria-label="Pause Fusion360 rotation" title="Pause rotation"><i data-icon="pause"></i></button>
+                <button type="button" data-results-action="replay" aria-label="Restart Fusion360 rotation" title="Restart rotation"><i data-icon="rotate-ccw"></i></button>
+              </div>
+            </div>
+            <div class="results-model-stage">
+              <img class="results-poster" src="assets/results-en/fusion360-poster-desktop.webp" srcset="assets/results-en/fusion360-poster-mobile.webp 432w, assets/results-en/fusion360-poster-tablet.webp 864w, assets/results-en/fusion360-poster-desktop.webp 1440w" sizes="(max-width: 520px) 432px, (max-width: 900px) 864px, 1440px" width="1440" height="2160" alt="" aria-hidden="true" loading="lazy">
+              <canvas aria-label="30 of 180 Fusion360 reconstructions, six per row across five rows, rotating"></canvas>
+              <p class="results-loading" role="status">Loading Fusion360 geometry...</p>
+              <p class="results-load-error" role="alert" hidden>Fusion360 geometry could not be loaded. Reload the page to try again.</p>
+            </div>
+            <button class="results-more" type="button" data-results-action="more" aria-expanded="false" aria-label="Show all 180 Fusion360 models" hidden>More models</button>
+          </section>
+        </div>
+      </div>
+    </section>
+
+</main><footer class="site-footer"><div class="section-shell footer-inner"><div><a class="brand" href="#top">Num<span>CAD</span></a><p>Numbers Matter: Rethinking Numerical Reasoning for CAD Generation</p></div><div class="footer-links"><a href="assets/NumCAD-paper.pdf">Paper PDF ↗</a><span class="link-pending" aria-disabled="true">Code · coming soon</span><a href="assets/research/provenance.json" target="_blank" rel="noopener">Media provenance ↗</a><a href="#top">↑ Top</a></div></div></footer>
+  <dialog id="image-dialog" class="image-dialog" aria-label="Enlarged paper figure" aria-describedby="dialog-caption"><div class="dialog-head"><span id="dialog-caption"></span><div class="dialog-actions"><button id="dialog-fit" type="button" aria-pressed="false">Original size</button><button id="dialog-close" type="button" aria-label="Close image" title="Close">×</button></div></div><div class="dialog-body"><img id="dialog-image" alt=""></div></dialog>
+<script>
+  (() => {
+    const video = document.querySelector("#method-video");
+    if (!video) return;
+    const updateLogoBackground = () => {
+      const time = video.currentTime;
+      video.classList.toggle("is-logo-endcap", time < 2 || time >= 102);
+    };
+    ["loadedmetadata", "timeupdate", "seeking", "seeked", "play", "pause"].forEach(event => {
+      video.addEventListener(event, updateLogoBackground);
+    });
+    updateLogoBackground();
+  })();
+</script>
+</body></html>

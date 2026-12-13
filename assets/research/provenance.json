@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "file": "00164553.step",
+      "sha256": "70693a07157d1a2690bd451c0cd48ee59301fa9d5dd1952f34f2632966573037",
+      "id": "00164553",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00164553.step",
+      "sha256": "6e77111ac24b6fea72fc4c67a4c9ab92696c512834cbb0b9443dcb79a8bd8e59",
+      "id": "00164553",
+      "state": "error",
+      "valid": true,
+      "solids": 2
+    },
+    {
+      "file": "00734203.step",
+      "sha256": "665c575bc771c116295fb71d8210fd9cb64cc6b35d7c21f2f5ed570182b51815",
+      "id": "00734203",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00734203.step",
+      "sha256": "7a376bac6a87833b0f6ee26f35546958b376868eb51027809415b6e27daf7400",
+      "id": "00734203",
+      "state": "error",
+      "valid": true,
+      "solids": 2
+    },
+    {
+      "file": "00722916.step",
+      "sha256": "5c0e8fbec008a216afef9a1bdc3216257fd85e0f1e72ff63e7a3af3b8b7048af",
+      "id": "00722916",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00722916.step",
+      "sha256": "81855be3cc13f2fc0d3e05a52cb496124af8e7755dd6ba19aa9cdadd20a46025",
+      "id": "00722916",
+      "state": "error",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "04_00243584.step",
+      "sha256": "288fdf4d35edb387d3234b70feba94326cccd0f297c4eb05503e88f4bd2f4e55",
+      "id": "00243584",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "04_00243584.step",
+      "sha256": "afb762e1ef48ef84afde30f460c6f4f0e52fd08b2496d92941f55977c1d8de33",
+      "id": "00243584",
+      "state": "error",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00166637.step",
+      "sha256": "b15d0c728a0482a00ae2195fee2e6ffaef50a33a0bad8e2b8bb57f946aa9e45c",
+      "id": "00166637",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00166637.step",
+      "sha256": "efccc350add56c81677e67f6838d7005c72ed3d779c96fb53870e2312211247e",
+      "id": "00166637",
+      "state": "error",
+      "valid": true,
+      "solids": 2
+    },
+    {
+      "file": "00061700.step",
+      "sha256": "d0c93f0ae11ff158964a3353860be86035228fc12e7e07935038a1740665d30f",
+      "id": "00061700",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00061700.step",
+      "sha256": "da5d426f44f4ee73b048ab1da099c3ad6c75b334c09e5a76e751f96dbd6b7d70",
+      "id": "00061700",
+      "state": "error",
+      "valid": true,
+      "solids": 2
+    },
+    {
+      "file": "00307535.step",
+      "sha256": "08f4eff5ea376b956c9c77eaa669eaf2357eb22a92fe7fe91ebd91912beec78e",
+      "id": "00307535",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00307535.step",
+      "sha256": "25107bf0401d0d21a982e40b62825b692e338b406bfad76c7eb8fe153ba27148",
+      "id": "00307535",
+      "state": "error",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00524982.step",
+      "sha256": "d98ce2a72a7fe6dcb896bcc5f4e08d0172e6b8761a8083c696655fdca27155f4",
+      "id": "00524982",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00524982.step",
+      "sha256": "6fa71e442e9b5fbf74d44da6b9f16b5d5d10dcb18671626b37a941b0ef6e7cfe",
+      "id": "00524982",
+      "state": "error",
+      "valid": true,
+      "solids": 2
+    },
+    {
+      "file": "00794198.step",
+      "sha256": "7852b913eb910db65a161fe9c89df676165650b30df7599114343320fd3a8e2e",
+      "id": "00794198",
+      "state": "correct",
+      "valid": true,
+      "solids": 1
+    },
+    {
+      "file": "00794198.step",
+      "sha256": "c2112fb05320a5b032d582eb36fe6b390fc51a284e6ebd2b42203ffc3475edb1",
+      "id": "00794198",
+      "state": "error",
+      "valid": true,
+      "solids": 3
+    }
+  ],
+  "core_gap_recomputed": 0.2328,
+  "teaser": "CAD Teaser-完整内容.pptx; illustrative parameter edits",
+  "units": "normalized source coordinates, not mm",
+  "reel": "Actual DeepCAD_joint3ep_both exported predictions; not Table 1 single RGB outputs",
+  "selfDistillation": "自蒸馏结果图.pptx; sample53104_0; selected candidate3; no scores invented"
+}\n
