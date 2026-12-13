@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#f2f8fc">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <meta name="description" content="NumCAD reconstructs executable parametric CAD programs from a single RGB image by modeling numerical structure within values and spatial dependencies across construction steps.">
-  <title>NumCAD | Numbers Matter: Rethinking Numerical Reasoning for CAD Generation</title>
-  <meta property="og:title" content="NumCAD | Numbers Matter: Rethinking Numerical Reasoning for CAD Generation">
-  <meta property="og:description" content="Single-image parametric CAD generation with Numerical Structure-Aware Loss, Numeric Blueprint, and geometry-feedback-guided self-distillation.">
+  <meta name="description" content="NumCAD reconstructs executable, parametric CAD from a single image with numeric structure-aware learning, spatial planning, and geometry feedback.">
+  <title>NumCAD | Numerical Reasoning for CAD Generation</title>
+  <meta property="og:title" content="NumCAD | Numerical Reasoning for CAD Generation">
+  <meta property="og:description" content="Executable, parametric CAD from one image through numeric structure-aware learning, a shared spatial blueprint, and geometry feedback.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/paper-teaser.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,23 +29,21 @@
 <script defer src="offline/results-en-spectrum.js?v=17"></script>
 <script defer src="offline/figure3-reel-en.js?v=10"></script>
 <link rel="stylesheet" href="palette-theme.css?v=18">
-<link rel="stylesheet" href="numcad-publish.css?v=2">
 </head>
 <body id="top">
 <a class="skip-link" href="#paper-method">Skip to content</a>
 <header class="site-header"><div class="header-inner wrap">
 <a class="brand" href="#top">Num<span>CAD</span></a>
-<nav class="desktop-nav" aria-label="Main navigation"><a href="#paper-method">Method</a><a href="#results">Comparison</a><a href="#method">Training</a><a href="#paper-complexity">Gallery</a></nav>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="#paper-method">Method Video</a><a href="#results">Method comparison</a><a href="#method">Ablation</a><a href="#paper-complexity">Results</a></nav>
 <a class="header-paper button" href="assets/NumCAD-paper.pdf">Paper PDF <i data-icon="arrow-up-right"></i></a>
-<span class="header-code button link-pending" aria-disabled="true" title="Code link coming soon">Code · soon</span>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><i data-icon="menu"></i></button>
-</div></header><nav class="mobile-nav" id="mobile-nav" hidden><a href="#paper-method">Method</a><a href="#results">Comparison</a><a href="#method">Training</a><a href="#paper-complexity">Gallery</a><a href="assets/NumCAD-paper.pdf">Paper PDF</a><span class="link-pending" aria-disabled="true">Code · coming soon</span></nav>
+</div></header><nav class="mobile-nav" id="mobile-nav" hidden><a href="#paper-method">Method Video</a><a href="#results">Method comparison</a><a href="#method">Ablation</a><a href="#paper-complexity">Results</a></nav>
 <main>
 <section class="hero cad-hero numcad-home" aria-labelledby="hero-title" data-enter>
   <div class="numcad-collage">
     <div class="collage-top-merged" aria-label="Single-parameter numerical repair showcase">
       <div class="collage-merged-header">
-        <h2>Numerical Reasoning Reduces Geometric Errors</h2>
+        <h2>Numerical Reasoning &amp; Geometry Repair</h2>
       </div>
       <div class="collage-merged-grid">
         <article class="collage-panel panel-repair panel-repair-four" aria-label="Four CAD models shown one at a time as their geometry is repaired">
@@ -58,13 +56,13 @@
     </div>
     <article class="collage-panel panel-complex" aria-label="Six structurally complex Fusion360 CAD models rotating in a three by two grid">
       <div class="collage-panel-head">
-        <h2>Complex CAD Reconstructions</h2>
+        <h2>High-Complexity Benchmark</h2>
       </div>
       <canvas id="complex-canvas" aria-label="Six structurally complex CAD models rotating in a three by two grid"></canvas>
     </article>
     <article class="collage-panel panel-progression" aria-label="Fifteen CAD models arranged in five columns of increasing visual complexity from left to right">
       <div class="collage-panel-head">
-        <h2>Across Shape Complexity</h2>
+        <h2>Structural Complexity Spectrum</h2>
       </div>
       <canvas id="progression-canvas" aria-label="Fifteen CAD models in five rotating columns, progressing from simple on the left to complex on the right"></canvas>
     </article>
@@ -142,20 +140,15 @@
           </svg>
         </h1>
         <p class="center-paper-title">Numbers <span>Matter</span></p>
-        <p class="center-claim"><strong>Numerical reasoning</strong> for single-image parametric <strong>CAD</strong></p>
-        <div class="center-actions"><a class="button button-primary" href="assets/NumCAD-paper.pdf"><i data-icon="file-text"></i> Read the Paper</a><span class="button link-pending" aria-disabled="true" title="Code link coming soon">Code · coming soon</span></div>
+        <p class="center-claim"><strong>Numeric</strong> Reasoning &amp; <strong>Spatial</strong> Blueprints for Executable <strong>CAD</strong></p>
+        <a class="button button-primary" href="assets/NumCAD-paper.pdf"><i data-icon="file-text"></i> Read the Paper</a>
       </div>
     </div>
   </div>
 </section>
     <section class="method-section section-space" id="paper-method" aria-labelledby="method-title">
       <div class="section-shell">
-        <div class="section-heading"><h2 id="method-title">From one image to <span class="title-accent">spatially consistent CAD</span></h2><p>NumCAD models numerical structure within values and spatial dependencies across construction steps to generate an executable CAD program.</p></div>
-        <div class="method-summary-grid">
-          <article><span>01 · Within values</span><h3>Numerical Structure-Aware Loss</h3><p>Digit-wise interval distances make training sensitive to numerical proximity and decimal place value.</p></article>
-          <article><span>02 · Across steps</span><h3>Numeric Blueprint</h3><p>Coarse 3D extents give each construction step a shared spatial reference before CAD program generation.</p></article>
-          <article><span>03 · During training</span><h3>Geometry-feedback-guided self-distillation</h3><p>Geometric verification selects better executable trajectories and transfers them into single-pass inference.</p></article>
-        </div>
+        <div class="section-heading"><h2 id="method-title">From spatial plans to <span class="title-accent">executable CAD programs</span></h2><p>NumCAD models numerical proximity and place value within numbers, then uses a shared spatial blueprint across CAD construction steps.</p></div>
         <div class="method-film" id="method-film">
           <video id="method-video" controls playsinline preload="metadata" aria-label="NumCAD method walkthrough: from a single image to parametric CAD and training-time geometry feedback">
             <source src="video/numcad-method-web.mp4" type="video/mp4">
@@ -164,20 +157,29 @@
       </div>
     </section>
     <section class="results-section section-shell section-space" id="results" aria-labelledby="results-title">
-      <div class="section-heading"><h2 id="results-title">Qualitative <span class="title-accent">Comparison</span></h2><p>Figure 3 of the paper compares reconstructions from NumCAD, Cadrille, CAD-Recode, and Text2CAD. These examples show differences in spatial connections, local dimensions, and missing features.</p></div>
+      <div class="section-heading"><h2 id="results-title">Method <span class="title-accent">Comparison</span></h2><p>Compare eight complete CAD reconstructions with Cadrille and CAD-Recode.</p></div>
       <div id="result-panel" class="result-panel" aria-labelledby="results-title">
         <section class="result-figure result-figure-primary" aria-label="CAD reconstruction method comparison">
-        <figure class="paper-comparison-figure"><img src="assets/qualitative-comparison-theme-2000.webp" alt="Figure 3 qualitative comparison: ground truth and CAD reconstructions from NumCAD, Cadrille, CAD-Recode, and Text2CAD across ten examples" loading="lazy"><figcaption>Paper Figure 3 · Selected single-image CAD reconstruction examples</figcaption></figure>
+        <div id="figure3-reel" class="figure3-reel">
+          <div class="figure3-comparison" data-method="cadrille" aria-labelledby="figure3-cadrille-title">
+          <div class="figure3-comparison-heading"><div><h3 id="figure3-cadrille-title">Compared with Cadrille</h3></div></div>
+            <div class="figure3-card-grid" data-comparison-grid="cadrille"></div>
+          </div>
+          <div class="figure3-comparison" data-method="cad-recode" aria-labelledby="figure3-cadrecode-title">
+          <div class="figure3-comparison-heading"><div><h3 id="figure3-cadrecode-title">Compared with CAD-Recode</h3></div></div>
+            <div class="figure3-card-grid" data-comparison-grid="cad-recode"></div>
+          </div>
+        </div>
         </section>
       </div>
     </section>
 
     <section class="method-live section-space" id="method"><div class="section-shell">
       <div class="method-demo-stack">
-        <section class="method-demo-panel" aria-labelledby="blueprint-demo-title"><div class="method-demo-heading"><h3 id="blueprint-demo-title">Numeric Blueprint aligns construction steps</h3></div>
+        <section class="method-demo-panel" aria-labelledby="blueprint-demo-title"><div class="method-demo-heading"><h3 id="blueprint-demo-title">Numeric Blueprint guides CAD generation</h3></div>
           <div class="stage blueprint-repair-stage" id="method-stage"><canvas aria-label="Sample 19302_0 part-by-part CAD construction animation"></canvas><div class="method-model-labels"><span>Direct build · no blueprint</span><span>Blueprint-guided build</span></div><img class="method-input-thumb" src="assets/research/self-distill/19302_0/input_original.png" alt=""><div class="method-model-divider" aria-hidden="true"></div><div class="load-message"></div></div>
         </section>
-        <section class="method-demo-panel" aria-labelledby="distill-demo-title"><div class="method-demo-heading"><h3 id="distill-demo-title">Geometric verification during training</h3><p>Candidate programs are executed and filtered for self-distillation. Final inference uses a single pass.</p></div>
+        <section class="method-demo-panel" aria-labelledby="distill-demo-title"><div class="method-demo-heading"><h3 id="distill-demo-title">Geometry feedback selects CAD trajectories</h3></div>
           <div id="sd-view"><div class="sd-gallery" id="sd-gallery"></div><div class="sd-process" id="sd-process" aria-label="Candidate stages"><span data-process="sample">Sample</span><i></i><span data-process="execute">Execute</span><i></i><span data-process="filter">Filter</span></div></div>
         </section>
       </div>
@@ -186,8 +188,8 @@
     <section class="complexity-section section-space" id="paper-complexity" aria-labelledby="complexity-title">
       <div class="section-shell">
         <div class="section-heading complexity-heading">
-          <div><h2 id="complexity-title"><span class="title-accent">Reconstruction Gallery</span></h2><p>Selected models from the DeepCAD and Fusion360 test sets. The combined-data model uses one RGB image; Table 1 reports median Chamfer Distance (×10³) of 0.18 and IoU of 87.94% on DeepCAD, and 0.30 and 70.33% on Fusion360. The Fusion360 invalidity ratio is 9.9%.</p></div>
-          <div class="complexity-summary"><a class="text-button" href="assets/cad-complexity.pdf" target="_blank" rel="noopener">Open the gallery PDF <span aria-hidden="true">↗</span></a></div>
+          <div><h2 id="complexity-title"><span class="title-accent">Results</span></h2></div>
+          <div class="complexity-summary"><a class="text-button" href="assets/cad-complexity.pdf" target="_blank" rel="noopener">Open the full PDF <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="results-collections">
           <section class="results-collection" data-results-dataset="deepcad" aria-labelledby="deepcad-results-title">
@@ -226,7 +228,7 @@
       </div>
     </section>
 
-</main><footer class="site-footer"><div class="section-shell footer-inner"><div><a class="brand" href="#top">Num<span>CAD</span></a><p>Numbers Matter: Rethinking Numerical Reasoning for CAD Generation</p></div><div class="footer-links"><a href="assets/NumCAD-paper.pdf">Paper PDF ↗</a><span class="link-pending" aria-disabled="true">Code · coming soon</span><a href="assets/research/provenance.json" target="_blank" rel="noopener">Media provenance ↗</a><a href="#top">↑ Top</a></div></div></footer>
+</main><footer class="site-footer"><div class="section-shell footer-inner"><div><a class="brand" href="#top">Num<span>CAD</span></a><p>NumCAD project page</p></div><div class="footer-links"><a href="assets/NumCAD-paper.pdf">Paper PDF ↗</a><a aria-disabled="true" title="Code link coming soon">Code · coming soon</a><a href="assets/research/provenance.json" target="_blank" rel="noopener">Media provenance ↗</a><a href="#top">↑ Top</a></div></div></footer>
   <dialog id="image-dialog" class="image-dialog" aria-label="Enlarged paper figure" aria-describedby="dialog-caption"><div class="dialog-head"><span id="dialog-caption"></span><div class="dialog-actions"><button id="dialog-fit" type="button" aria-pressed="false">Original size</button><button id="dialog-close" type="button" aria-label="Close image" title="Close">×</button></div></div><div class="dialog-body"><img id="dialog-image" alt=""></div></dialog>
 <script>
   (() => {

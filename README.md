@@ -1,6 +1,6 @@
 # NumCAD project page
 
-Project page for **Numbers Matter: Rethinking Numerical Reasoning for CAD Generation**. NumCAD generates executable parametric CAD programs from one RGB image using Numerical Structure-Aware Loss, Numeric Blueprint, and geometry-feedback-guided self-distillation.
+Project page for **Numbers Matter: Rethinking Numerical Reasoning for CAD Generation**. NumCAD generates executable parametric CAD programs from one RGB image using Numeric Structure-Aware Loss, Numeric Blueprint, and geometry-feedback-guided self-distillation.
 
 The site is static and can be published from the repository root with GitHub Pages. `index.html` is the entry point; `index-en.html` is kept as an identical English entry point. `.nojekyll` makes GitHub Pages serve the files directly.
 
