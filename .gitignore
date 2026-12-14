@@ -1,3 +1,10 @@
 NumCAD-English-Offline-*.zip
 video/numcad-method-requested-*.mp4
 video/frame-check.jpg
+
+data/
+models/
+outputs/
+__pycache__/
+*.pyc
+*.egg-info/
