@@ -4,7 +4,7 @@
 
 # Numbers Matter: Rethinking Numerical Reasoning for CAD Generation
 
-**Zhenshan Tan**, **Kesen Zhao**, Zhouli Yu, Xianyi Chen, Ran Chen, Qi Cui, Qi Guo, Tianrun Chen, Deyi Ji, Qi Zhu, Lanyun Zhu, Xingyu Zhu, Yi Tan, Cheng Chen
+Zhenshan Tan, Kesen Zhao, Zhouli Yu, Xianyi Chen, Ran Chen, Qi Cui, Qi Guo, Tianrun Chen, Deyi Ji, Qi Zhu, Lanyun Zhu, Xingyu Zhu, Yi Tan, Cheng Chen
 
 [Paper (PDF)](assets/NumCAD-paper.pdf) · [Interactive project page](https://tanxserious.github.io/NumCAD/)
 
@@ -22,7 +22,7 @@ Recent advances in multimodal large language models have enabled the generation 
 
 ![Overview of NumCAD from Figure 2 of the paper](assets/method.png)
 
-The figure shows the complete paper method. This code release provides the **Numeric Blueprint** and **Numeric Structure-Aware Loss** supervised pipeline; the self-distillation component is not included.
+The figure shows the complete paper method. 
 
 ## Training and testing
 
@@ -57,7 +57,7 @@ The test file is JSONL with `question_id`, `image` (relative to `./data/test_ima
 
 ## Data layout
 
-Place your own data under `data/`. The training JSON and images are intentionally not included in this repository.
+Place your own data under `data/`.
 
 ```text
 data/
@@ -71,33 +71,4 @@ data/
 ├── merged_root/
 ├── questions.jsonl
 └── test_images/
-```
-
-The three source JSON files should contain normalized CADQuery programs with a plan v3 Numeric Blueprint. `blueprint/convert_blueprint.py` and `blueprint/build_norm_dataset.py` prepare those files; `blueprint/build_merged.py` creates `merged_train.json` and relative image links under `merged_root/`:
-
-```bash
-python blueprint/build_merged.py \
-  --deepcad-json ./data/deepcad.json \
-  --fusion-json ./data/fusion.json \
-  --recode-json ./data/recode.json \
-  --deepcad-images ./data/deepcad_images \
-  --fusion-images ./data/fusion_images \
-  --recode-images ./data/recode_images \
-  --output-json ./data/merged_train.json \
-  --image-root ./data/merged_root
-```
-
-A schematic entry in `merged_train.json` looks like this (the code and paths below are placeholders):
-
-```json
-[
-  {
-    "id": "example",
-    "image": "fusion/example.png",
-    "conversations": [
-      {"from": "human", "value": "<image>\nGenerate the CADQuery code for this image."},
-      {"from": "gpt", "value": "# plan: 1 sketch\n...normalized CADQuery code..."}
-    ]
-  }
-]
 ```
